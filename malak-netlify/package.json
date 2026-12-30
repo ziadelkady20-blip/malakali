@@ -1,0 +1,5 @@
+{
+  "name":"for-malak-always","private":true,"version":"2.0.0",
+  "engines":{"node":">=22"},
+  "scripts":{"test":"node --check public/app.js && node --test test.mjs","start":"node --env-file-if-exists=.env local.mjs"}
+}
