@@ -1,0 +1,17 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "rewrites": [
+    {"source":"/api/status","destination":"/api/gift?action=status"},
+    {"source":"/api/content","destination":"/api/gift?action=content"},
+    {"source":"/api/unlock","destination":"/api/gift?action=unlock"},
+    {"source":"/api/logout","destination":"/api/gift?action=logout"},
+    {"source":"/preview","destination":"/api/gift?action=preview"}
+  ],
+  "headers":[{"source":"/(.*)","headers":[
+    {"key":"X-Robots-Tag","value":"noindex, nofollow"},
+    {"key":"Referrer-Policy","value":"no-referrer"},
+    {"key":"X-Content-Type-Options","value":"nosniff"},
+    {"key":"X-Frame-Options","value":"DENY"}
+  ]}]
+}

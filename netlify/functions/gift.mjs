@@ -18,7 +18,7 @@ export default async function handler(req) {
   const route = url.pathname
   const headers = new Headers({'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'})
   const json = (body,status=200) => Response.json(body,{status,headers})
-  if (!secret || secret.length<32 || !password || password.length>128)
+  if (!gift || !secret || secret.length<32 || !password || password.length>128)
     return json({error:'إعدادات الموقع غير مكتملة.'},503)
 
   const now = Date.now()

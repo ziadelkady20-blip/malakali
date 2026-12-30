@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import handler from './netlify/functions/gift.mjs'
+import {gzipSync} from 'node:zlib'
+process.env.GIFT_DATA ||= gzipSync(JSON.stringify({reasons:Array(101),envelopes:Array(20)})).toString('base64')
+const {default:handler}=await import('./netlify/functions/gift.mjs')
 const call=(path,cookie='',password)=>handler(new Request('https://example.org/'+path,{
   headers:{cookie,'Content-Type':'application/json'},
   ...(password?{method:'POST',body:JSON.stringify({password})}:{})
