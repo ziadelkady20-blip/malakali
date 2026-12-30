@@ -26,7 +26,10 @@ export default async function handler(req) {
   const raw = req.headers.get('cookie')?.match(/(?:^|;\s*)malak_gift=([^;]+)/)?.[1] || ''
   const [role,expiry,mac] = raw.split('.')
   const valid = Number(expiry)>now && equal(sign(role+'.'+expiry),mac || '')
-  const preview = valid && (role==='preview' || role==='test') && Boolean(key)
+  const branchPreview = process.env.VERCEL_ENV === 'preview'
+    && process.env.VERCEL_GIT_COMMIT_REF === 'gift-preview'
+    && process.env.GIFT_PREVIEW === 'enabled'
+  const preview = branchPreview || (valid && (role==='preview' || role==='test') && Boolean(key))
   const authenticated = valid && (role==='open' || role==='test')
   const isTimeOpen = now>=unlockAt || preview
   function issue(name,seconds=7200) {
